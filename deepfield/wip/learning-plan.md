@@ -23,44 +23,49 @@
 
 ## Run Plan
 
-### Run 1 — Core Infrastructure Deep Dive
+### Run 1 — Core Infrastructure Deep Dive ✅ COMPLETE
 **Focus:** `include/glaze/core/`
 **Topics:**
-- [ ] Options system (`opts.hpp`) — all compile-time options, their defaults, interactions
-- [ ] Meta/reflection registration (`meta.hpp`) — `glz::meta`, `glz_meta`, field name extraction
-- [ ] Error system (`error_category.hpp`, `context.hpp`) — error codes, parse_error, expected<T,E>
-- [ ] Buffer traits and I/O abstractions (`buffer_traits.hpp`, `istream_buffer.hpp`)
-- [ ] Core type concepts (`concepts/`)
+- [x] Options system (`opts.hpp`) — all compile-time options, their defaults, interactions
+- [x] Meta/reflection registration (`meta.hpp`) — `glz::meta`, `glz_meta`, field name extraction
+- [x] Error system (`error_category.hpp`, `context.hpp`) — error codes, parse_error, expected<T,E>
+- [x] Buffer traits and I/O abstractions (`buffer_traits.hpp`, `istream_buffer.hpp`)
+- [x] Core type concepts (`concepts/`)
+**Drafts:** `drafts/en/tech-spec/core-infrastructure.md`, `drafts/en/product-spec/serialization-foundation.md`
 
-### Run 2 — JSON Serialization Architecture
+### Run 2 — JSON Serialization Architecture ✅ COMPLETE
 **Focus:** `include/glaze/json/`
 **Topics:**
-- [ ] Read path architecture (`read.hpp`) — parser design, tokenization, dispatch
-- [ ] Write path architecture (`write.hpp`) — serializer design, buffer management
-- [ ] JSON pointer syntax (`json_ptr.hpp`, `ptr.hpp`)
-- [ ] JSON schema generation (`schema.hpp`)
-- [ ] JSON patch/merge-patch (`patch.hpp`)
-- [ ] Streaming and NDJSON (`json_stream.hpp`, `ndjson.hpp`)
-- [ ] Generic JSON (`generic.hpp`) — dynamic/untyped access
+- [x] Read path architecture (`read.hpp`) — parser design, tokenization, dispatch
+- [x] Write path architecture (`write.hpp`) — serializer design, buffer management
+- [x] JSON pointer syntax (`json_ptr.hpp`, `ptr.hpp`)
+- [x] JSON schema generation (`schema.hpp`)
+- [x] JSON patch/merge-patch (`patch.hpp`)
+- [x] Streaming and NDJSON (`json_stream.hpp`, `ndjson.hpp`)
+- [x] Generic JSON (`generic.hpp`) — dynamic/untyped access
+**Drafts:** `drafts/en/tech-spec/json-serialization.md`, `drafts/en/product-spec/json-features.md`
 
-### Run 3 — Reflection System
-**Focus:** `include/glaze/reflection/`, `include/glaze/core/meta.hpp`
+### Run 3 — Reflection System + Performance ✅ COMPLETE
+**Focus:** `include/glaze/reflection/`, `include/glaze/core/meta.hpp`, `include/glaze/simd/`, `include/glaze/hash/`
 **Topics:**
-- [ ] Aggregate reflection mechanism (C++20 structured bindings trick)
-- [ ] P2996 reflection support (`p2996_test`)
-- [ ] Custom `glz::meta` specialization API
-- [ ] Field name extraction at compile time
-- [ ] Tuple conversion for structs
+- [x] Aggregate reflection mechanism (C++20 structured bindings trick)
+- [x] P2996 reflection support
+- [x] Custom `glz::meta` specialization API
+- [x] Field name extraction at compile time (`__PRETTY_FUNCTION__` NTTP trick)
+- [x] Tuple conversion for structs (`to_tie`)
+- [x] SIMD string scanning (SSE2, AVX2, NEON, SWAR cascade)
+- [x] Hardware detection and dispatch (compile-time only)
+- [x] Compile-time hash map for field lookup (`hash_info<T>` solver)
+**Drafts:** `drafts/en/tech-spec/reflection-system.md`, `drafts/en/tech-spec/performance-architecture.md`
 
-### Run 4 — Performance Architecture
-**Focus:** `include/glaze/simd/`, `include/glaze/hardware/`, `include/glaze/hash/`
+### Run 4 — Binary Formats
+**Focus:** `include/glaze/beve/`, `include/glaze/bson/`, `include/glaze/cbor/`, `include/glaze/msgpack/`
 **Topics:**
-- [ ] SIMD string scanning (whitespace skip, string copy, escape handling)
-- [ ] Hardware detection and dispatch
-- [ ] Compile-time hash map for field lookup
-- [ ] Benchmark analysis and performance characteristics
+- [ ] BEVE format design and wire format
+- [ ] CBOR/BSON/MessagePack conformance
+- [ ] Shared serialization patterns across binary formats
 
-### Run 5 — Binary Formats
+### Run 5 — Networking & RPC
 **Focus:** `include/glaze/beve/`, `include/glaze/bson/`, `include/glaze/cbor/`, `include/glaze/msgpack/`
 **Topics:**
 - [ ] BEVE format design and wire format
